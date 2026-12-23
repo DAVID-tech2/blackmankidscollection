@@ -1,0 +1,122 @@
+﻿[
+    {
+        "name":  "Boy set with boe tie",
+        "url":  "https://sheriekidscollections.com/product/boy-set-with-boe-tie",
+        "category":  "Kids Wear",
+        "price":  45000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Boy set with boe tie from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/6bc7cad7-6141-4843-9d84-1e346c13649b"
+                   ]
+    },
+    {
+        "name":  "Jean boy set",
+        "url":  "https://sheriekidscollections.com/product/jean-boy-set",
+        "category":  "Kids Wear",
+        "price":  70000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Jean boy set from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/0e1e8693-ac46-41db-a61d-6827cd6d978e"
+                   ]
+    },
+    {
+        "name":  "Jean 2pc set boy",
+        "url":  "https://sheriekidscollections.com/product/jean-2pc-set-boy",
+        "category":  "Kids Wear",
+        "price":  65000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/OutOfStock",
+        "description":  "Jean 2pc set boy from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/cf095f77-d03d-4acd-bf90-8b0a5fc76eaa"
+                   ]
+    },
+    {
+        "name":  "Boys 4pc set",
+        "url":  "https://sheriekidscollections.com/product/boys-4pc-set",
+        "category":  "Kids Wear",
+        "price":  55000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Boys 4pc set from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/235e459b-fe07-44ec-ad73-2e643ef0fc45"
+                   ]
+    },
+    {
+        "name":  "Boys jean-1",
+        "url":  "https://sheriekidscollections.com/product/boys-jean-1",
+        "category":  "Kids Wear",
+        "price":  30000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Boys jean-1 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/63c8b149-e968-4522-991f-0512c162f6d3"
+                   ]
+    },
+    {
+        "name":  "Boys jean-4",
+        "url":  "https://sheriekidscollections.com/product/boys-jean-4",
+        "category":  "Kids Wear",
+        "price":  30000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Boys jean-4 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/8c3c7df6-dcfd-47cd-aeb8-9258b57a26b0"
+                   ]
+    },
+    {
+        "name":  "Boys short-4",
+        "url":  "https://sheriekidscollections.com/product/boys-short-4",
+        "category":  "Kids Wear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Boys short-4 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/7a21fcf6-93da-4f77-a9fb-5789f01fe29a"
+                   ]
+    },
+    {
+        "name":  "Big boys shorts",
+        "url":  "https://sheriekidscollections.com/product/big-boys-shorts",
+        "category":  "Kids Wear",
+        "price":  30000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Big boys shorts from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/faacbdb8-1c40-475e-ac71-d92802058484"
+                   ]
+    },
+    {
+        "name":  "Boys tshirt-1",
+        "url":  "https://sheriekidscollections.com/product/boys-tshirt-1",
+        "category":  "Kids Wear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Boys tshirt-1 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/370e6821-9290-4929-ae9a-83d6240f27c8"
+                   ]
+    },
+    {
+        "name":  "jean Cargo pant",
+        "url":  "https://sheriekidscollections.com/product/jean-cargo-pant",
+        "category":  "Kids Wear",
+        "price":  30000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "jean Cargo pant from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/181345e4-4ae8-4b1c-b705-248d5333b569"
+                   ]
+    }
+]

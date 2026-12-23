@@ -1,0 +1,134 @@
+﻿[
+    {
+        "name":  "dotted Dress",
+        "url":  "https://sheriekidscollections.com/product/dotted-dress",
+        "category":  "Kids Wear",
+        "price":  55000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "dotted Dress from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/573c94f0-b336-4a01-9006-e1e6fadd135a"
+                   ]
+    },
+    {
+        "name":  "2 Set Piece Baby Dress",
+        "url":  "https://sheriekidscollections.com/product/2-set-piece-baby-dress",
+        "category":  "Kids Wear",
+        "price":  40000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "2 Set Piece Baby Dress from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/483ef62d-6d53-4c88-a3bb-0080ec96fb4d"
+                   ]
+    },
+    {
+        "name":  "Girls Cargo Pants",
+        "url":  "https://sheriekidscollections.com/product/girls-cargo-pants",
+        "category":  "Kids Wear",
+        "price":  30000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Girls Cargo Pants from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/d031aa0f-94e5-49fe-a57a-1da47957ffd1"
+                   ]
+    },
+    {
+        "name":  "Girls Jeans new",
+        "url":  "https://sheriekidscollections.com/product/girls-jeans-new",
+        "category":  "Kids Wear",
+        "price":  30000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Girls Jeans new from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/b85d50e2-39d2-47c4-b1ec-036dc8b82d69"
+                   ]
+    },
+    {
+        "name":  "Girls Wide Leg Jeans Plain",
+        "url":  "https://sheriekidscollections.com/product/girls-wide-leg-jeans-plain",
+        "category":  "Kids Wear",
+        "price":  30000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Girls Wide Leg Jeans Plain from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/16f6bb35-cc1d-406c-837c-d2c59c5e1341"
+                   ]
+    },
+    {
+        "name":  "Girls top bow",
+        "url":  "https://sheriekidscollections.com/product/girls-top-bow",
+        "category":  "Kids Wear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Girls top bow from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/cf282dac-4659-49b8-b141-b12380654049"
+                   ]
+    },
+    {
+        "name":  "Girls top flower",
+        "url":  "https://sheriekidscollections.com/product/girls-top-flower",
+        "category":  "Kids Wear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Girls top flower from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/add63dfd-b284-4d42-8055-b1c5425a2f7c"
+                   ]
+    },
+    {
+        "name":  "Girls top bling",
+        "url":  "https://sheriekidscollections.com/product/girls-top-bling",
+        "category":  "Kids Wear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Girls top bling from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/e398d23f-ccf5-45cb-909c-521549a64bf6"
+                   ]
+    },
+    {
+        "name":  "5pc Shirt Girls",
+        "url":  "https://sheriekidscollections.com/product/5pc-shirt-girls",
+        "category":  "Kids Wear",
+        "price":  35000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "5pc Shirt Girls from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/2de88bb3-4f01-41fb-b3be-06b611564eb5"
+                   ]
+    },
+    {
+        "name":  "5 pc pant set girls",
+        "url":  "https://sheriekidscollections.com/product/5-pc-pant-set-girls",
+        "category":  "Kids Wear",
+        "price":  35000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "5 pc pant set girls from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/38f25da2-f0b2-4f75-8f45-eee25a99052a"
+                   ]
+    },
+    {
+        "name":  "Girls Damage Laced Pants",
+        "url":  "https://sheriekidscollections.com/product/girls-damage-laced-pants",
+        "category":  "Kids Wear",
+        "price":  30000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Girls Damage Laced Pants from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/00a51b7f-bd1c-4cca-8b8c-1d57f8fef2b9"
+                   ]
+    }
+]

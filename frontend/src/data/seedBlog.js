@@ -1,0 +1,75 @@
+export const SEED_BLOG_POSTS = [
+  {
+    id: 'blog-1',
+    slug: 'building-a-smart-kids-capsule-wardrobe-kampala',
+    title: 'How to Build a Practical Kids Capsule Wardrobe in Kampala',
+    category: 'Style Guide',
+    author: 'Sheilah Price',
+    readTime: '4 min read',
+    published: true,
+    publishedAt: '2026-12-10T09:00:00.000Z',
+    coverImage: '/images/drive/drive-11.png',
+    excerpt:
+      'Focus on breathable cotton tees, structured shorts, two versatile sets, and one dependable pair of sneakers that handle both school runs and weekend outings.',
+    content: [
+      'Shopping for growing kids works best when every piece pairs effortlessly with the rest of the closet. In Kampala’s warm afternoons and cooler evenings, breathable fabrics and smart layering save both time and money.',
+      'Start with a reliable base: three to four cotton tops in neutral tones—white, slate, navy, and soft blue—paired with durable denim or cargo bottoms. Neutral foundations let you mix in bold orange or patterned accent pieces without clashing.',
+      'Next, add two coordinated 2-piece sets for family visits, church, or birthday parties. Coordinated sets take the guesswork out of dressing busy toddlers while looking crisp in photos.',
+      'Finish with two pairs of well-fitted footwear: an everyday breathable sneaker for active play and a smart closed shoe or clog for casual outings. Visit us at KingsGate Mall, Kabalagala, Level 1, and our team will help size your child properly.',
+    ],
+  },
+  {
+    id: 'blog-2',
+    slug: 'choosing-the-right-shoe-size-for-toddlers',
+    title: 'Choosing the Right Shoe Size for Growing Toddlers',
+    category: 'Footwear',
+    author: 'Blackman Kids Editorial',
+    readTime: '3 min read',
+    published: true,
+    publishedAt: '2026-12-04T09:00:00.000Z',
+    coverImage: '/images/drive/drive-12.png',
+    excerpt:
+      'A quick thumb-width rule and flexible soles protect developing feet while preventing trips during those energetic early steps.',
+    content: [
+      'Children’s feet grow remarkably fast—often up to half a size every three to four months during the toddler years. Checking fit regularly helps keep them comfortable and steady.',
+      'Always measure feet in the late afternoon when they are naturally at their largest. Stand your child on a blank sheet of paper, mark the heel and longest toe, and add 1 cm of growing room before matching to our Size Guide.',
+      'For first walkers, prioritize lightweight prewalkers with non-slip flexible soles. Once they are running confidently, switch to mesh sport sneakers with secure Velcro straps for easy independent wear.',
+    ],
+  },
+  {
+    id: 'blog-3',
+    slug: 'fabric-care-keeping-kids-clothes-looking-new',
+    title: 'Fabric Care: Keeping Kids’ Cotton & Denim Looking Crisp',
+    category: 'Parenting Tips',
+    author: 'Sheilah Price',
+    readTime: '5 min read',
+    published: true,
+    publishedAt: '2026-11-26T09:00:00.000Z',
+    coverImage: '/images/drive/drive-13.png',
+    excerpt:
+      'Simple washing habits extend the life of cotton sets, party dresses, and denim—so outfits stay sharp enough to pass down to younger siblings.',
+    content: [
+      'Quality children’s clothing should outlast a single season. The secret starts before the wash cycle: sort lights from darks, turn graphic tees and denim inside out, and fasten buttons or zippers.',
+      'Cold or lukewarm water preserves color vibrancy on sky-blue, navy, and orange prints while preventing cotton shrinkage. Skip harsh bleaches on printed sets and partywear.',
+      'Air-dry outfits in the shade rather than direct midday sun to keep fibers soft and colors rich—especially important for structured dresses and dark denim.',
+    ],
+  },
+  {
+    id: 'blog-4',
+    slug: 'dressing-boys-and-girls-for-ugandan-holidays',
+    title: 'Holiday & Event Dressing Without Compromising Comfort',
+    category: 'Occasions',
+    author: 'Blackman Kids Editorial',
+    readTime: '4 min read',
+    published: true,
+    publishedAt: '2026-11-18T09:00:00.000Z',
+    coverImage: '/images/drive/drive-14.png',
+    excerpt:
+      'From Sunday gatherings to family portraits, here is how to pick polished outfits your kids actually enjoy wearing all day.',
+    content: [
+      'Nothing spoils a family celebration faster than an itchy collar or stiff dress shoes. When selecting occasion wear, look for soft cotton linings behind structured fabrics.',
+      'For boys, a crisp 4-piece suspender or bow-tie set with breathable shirting looks timeless and keeps them cool. For girls, lightweight tulle or dotted dresses with soft inner lining allow full freedom to play.',
+      'Pair formal looks with broken-in flats or clean monochrome sneakers so kids stay comfortable from morning photos through the afternoon.',
+    ],
+  },
+];

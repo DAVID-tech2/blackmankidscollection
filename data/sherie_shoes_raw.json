@@ -1,0 +1,170 @@
+﻿[
+    {
+        "name":  "Girls pump shoes",
+        "url":  "https://sheriekidscollections.com/product/girls-pump-shoes",
+        "category":  "Footwear",
+        "price":  35000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Girls pump shoes from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/5293df24-4036-41a8-8802-c70bd1fee6f9"
+                   ]
+    },
+    {
+        "name":  "Skidder shoes",
+        "url":  "https://sheriekidscollections.com/product/skidder-shoes",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Skidder shoes from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/49102508-f3c4-4e6c-b764-1e3444e02b55"
+                   ]
+    },
+    {
+        "name":  "prewalker shoes black",
+        "url":  "https://sheriekidscollections.com/product/prewalker-shoes-black-2",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "prewalker shoes black from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/c0efbf40-bbe2-4fef-ab2c-560dbe45d194"
+                   ]
+    },
+    {
+        "name":  "prewalker shoes black-1",
+        "url":  "https://sheriekidscollections.com/product/prewalker-shoes-black-1-1",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "prewalker shoes black-1 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/d03c2e09-febe-48d0-92cb-0bfd7a73d18d"
+                   ]
+    },
+    {
+        "name":  "prewalker shoes blue closed-1",
+        "url":  "https://sheriekidscollections.com/product/prewalker-shoes-blue-closed-1-1",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "prewalker shoes blue closed-1 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/99387b44-8aa7-40ce-b159-6b3717e2f513"
+                   ]
+    },
+    {
+        "name":  "prewalker shoes purple",
+        "url":  "https://sheriekidscollections.com/product/prewalker-shoes-purple",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "prewalker shoes purple from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/f13c9af6-854d-4c50-a36f-9e8dad8e5059"
+                   ]
+    },
+    {
+        "name":  "prewalker shoes black-2",
+        "url":  "https://sheriekidscollections.com/product/prewalker-shoes-black-2-1",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "prewalker shoes black-2 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/d1e81297-d2ae-47d4-b3d9-430149ab0cf7"
+                   ]
+    },
+    {
+        "name":  "Prewalker Shoes",
+        "url":  "https://sheriekidscollections.com/product/prewalker-shoes-3",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Prewalker Shoes from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/1d787dc5-ac26-486d-9ee1-53d8250c3835"
+                   ]
+    },
+    {
+        "name":  "Pre-walker Shoes",
+        "url":  "https://sheriekidscollections.com/product/pre-walker-shoes",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Pre-walker Shoes from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/fe3e42bb-fd98-4292-82c4-89e75e3fa1b6"
+                   ]
+    },
+    {
+        "name":  "Pre-Walker shoes-1",
+        "url":  "https://sheriekidscollections.com/product/pre-walker-shoes-1-1",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Pre-Walker shoes-1 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/95d498dd-5f08-42de-89ff-700c5ed8d501"
+                   ]
+    },
+    {
+        "name":  "Pre-walker Shoes-2",
+        "url":  "https://sheriekidscollections.com/product/pre-walker-shoes-2",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Pre-walker Shoes-2 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/2fba9a48-9e80-47aa-8709-d42b88f205bc"
+                   ]
+    },
+    {
+        "name":  "Pre-walker shoes-5",
+        "url":  "https://sheriekidscollections.com/product/pre-walker-shoes-5",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Pre-walker shoes-5 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/1687ea5a-0ec0-4426-b1a4-4d5958880527"
+                   ]
+    },
+    {
+        "name":  "Pre-walker shoes-7",
+        "url":  "https://sheriekidscollections.com/product/pre-walker-shoes-7",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Pre-walker shoes-7 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/df6c7b68-d82b-4ff8-8a41-c8d002513103"
+                   ]
+    },
+    {
+        "name":  "Pre-walker shoes-9",
+        "url":  "https://sheriekidscollections.com/product/pre-walker-shoes-9",
+        "category":  "Footwear",
+        "price":  25000,
+        "currency":  "UGX",
+        "availability":  "https://schema.org/InStock",
+        "description":  "Pre-walker shoes-9 from Sherie kids collections.",
+        "images":  [
+                       "https://kuttostech-storage.b-cdn.net/7112d645-6f8e-4132-a4c7-5e7e10ccc05a"
+                   ]
+    }
+]

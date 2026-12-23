@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Production builds
+dist/
+frontend/dist/
+
+# Environment & Secrets (NEVER commit these to GitHub)
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+*service-account*.json
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

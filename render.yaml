@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: blackman-kids-collection-api
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: CORS_ORIGIN
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: blackmankidscollection
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: IMAGEKIT_URL_ENDPOINT
+        value: https://ik.imagekit.io/gnl3sp2hb
+      - key: IMAGEKIT_PUBLIC_KEY
+        value: public_Z4rDjQxJ4Vb7VZDgIvI0scL0CTQ=
+      - key: IMAGEKIT_PRIVATE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
