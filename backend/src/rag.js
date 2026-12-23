@@ -29,7 +29,8 @@ function formatUGX(amount) {
 let productsIndex = [];
 try {
   const rawPath = path.join(rootDir, 'data', 'products.json');
-  const raw = JSON.parse(fs.readFileSync(rawPath, 'utf8'));
+  const rawText = fs.readFileSync(rawPath, 'utf8').replace(/^\uFEFF/, '');
+  const raw = JSON.parse(rawText);
   productsIndex = raw.map((p) => {
     const localImg = p.local_image ? `/${p.local_image.replace(/^\/+/, '')}` : '/images/drive/drive-01.png';
     const text = `${p.name} ${p.category} ${p.subcategory || ''} ${p.description || ''} ${(p.sizes || []).join(' ')}`;

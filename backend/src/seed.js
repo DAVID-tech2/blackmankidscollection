@@ -24,7 +24,7 @@ const db = admin.firestore();
 
 async function seed() {
   const productsPath = path.join(rootDir, 'data', 'products.json');
-  const rawProducts = JSON.parse(fs.readFileSync(productsPath, 'utf8'));
+  const rawProducts = JSON.parse(fs.readFileSync(productsPath, 'utf8').replace(/^\uFEFF/, ''));
 
   console.log(`Seeding ${rawProducts.length} products into Firestore...`);
   const batchSize = 400;
