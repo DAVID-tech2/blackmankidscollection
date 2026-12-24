@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X, ArrowUp, MessageCircle, CheckCircle2, Bot } from 'lucide-react';
+import { X, ArrowUp, MessageCircle, CheckCircle2, Headset } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useCart } from '../context/CartContext';
 import { formatUGX, buildWhatsAppLink } from '../utils/format';
@@ -159,6 +159,7 @@ export default function BlackmanAssistant() {
   const { showToast } = useCart();
 
   const [open, setOpen] = useState(false);
+  const [showBubble, setShowBubble] = useState(true);
   const [tab, setTab] = useState('help'); // help | team
   const [messages, setMessages] = useState([WELCOME_MSG]);
   const [input, setInput] = useState('');
@@ -252,7 +253,7 @@ export default function BlackmanAssistant() {
     <div className="fixed bottom-20 right-4 lg:bottom-5 lg:right-5 z-50 no-print">
       {/* Stacked Circular Floating Buttons: Official WhatsApp above Pulsing AI Assistant */}
       {!open && (
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-end gap-3">
           {/* Official WhatsApp Icon Button */}
           <a
             href={buildWhatsAppLink(
@@ -270,19 +271,51 @@ export default function BlackmanAssistant() {
             </svg>
           </a>
 
-          {/* Circular Pulsing / Beeping AI Assistant Button (exact same size w-14 h-14) */}
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open Blackman Assistant"
-            title="Blackman Assistant (AI)"
-            className="relative w-14 h-14 rounded-full bg-[#0F172A] text-white shadow-2xl border-2 border-orange-500 flex items-center justify-center hover:bg-sky-600 transition-colors"
-          >
-            {/* Spreading beep rings */}
-            <span className="absolute inset-0 rounded-full bg-sky-500/45 animate-ping pointer-events-none" />
-            <span className="absolute -inset-1 rounded-full border-2 border-orange-500/50 animate-pulse pointer-events-none" />
-            <Bot className="relative w-7 h-7 text-white" strokeWidth={2} aria-hidden="true" />
-          </button>
+          {/* Circular Pulsing Customer Support Button + Welcome Bubble */}
+          <div className="relative flex items-center gap-2.5">
+            {showBubble && (
+              <div className="relative flex items-center gap-2 max-w-[220px] sm:max-w-[250px] rounded-2xl bg-white border border-slate-200 shadow-xl px-3.5 py-2.5 text-left">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(true);
+                    setShowBubble(false);
+                  }}
+                  className="text-xs leading-snug text-slate-700 hover:text-slate-900"
+                >
+                  <span className="font-bold text-slate-900 block">Need support?</span>
+                  <span>Chat with Blackman Assistant for help anytime.</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowBubble(false);
+                  }}
+                  aria-label="Dismiss support message"
+                  className="text-slate-400 hover:text-slate-700 shrink-0 self-start"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(true);
+                setShowBubble(false);
+              }}
+              aria-label="Open Customer Support Assistant"
+              title="Customer Support — Blackman Assistant"
+              className="relative w-14 h-14 rounded-full bg-[#0F172A] text-white shadow-2xl border-2 border-orange-500 flex items-center justify-center hover:bg-sky-600 transition-colors shrink-0"
+            >
+              {/* Spreading beep rings */}
+              <span className="absolute inset-0 rounded-full bg-sky-500/45 animate-ping pointer-events-none" />
+              <span className="absolute -inset-1 rounded-full border-2 border-orange-500/50 animate-pulse pointer-events-none" />
+              <Headset className="relative w-7 h-7 text-white" strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       )}
 
