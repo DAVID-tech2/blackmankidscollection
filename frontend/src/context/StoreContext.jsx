@@ -226,7 +226,18 @@ export function StoreProvider({ children }) {
   }
 
   async function markMessageRead(id) {
-    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, status: 'Read' } : m)));
+    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, status: m.status === 'Read' ? 'Unread' : 'Read' } : m)));
+  }
+
+  async function deleteMessage(id) {
+    setMessages((prev) => prev.filter((m) => m.id !== id));
+    if (isFirebaseConfigured && db) {
+      await deleteDoc(doc(db, 'messages', id)).catch(() => {});
+    }
+  }
+
+  async function deleteSubscriber(email) {
+    setSubscribers((prev) => prev.filter((s) => s.email !== email));
   }
 
   // --- Newsletter ---
@@ -277,7 +288,9 @@ export function StoreProvider({ children }) {
         deleteBlogPost,
         submitMessage,
         markMessageRead,
+        deleteMessage,
         subscribeNewsletter,
+        deleteSubscriber,
         refreshAdminCollections,
       }}
     >
