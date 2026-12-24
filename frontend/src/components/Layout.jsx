@@ -16,6 +16,8 @@ import {
   Trash2,
   ShieldCheck,
   ArrowRight,
+  Home,
+  LayoutGrid,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useCart } from '../context/CartContext';
@@ -105,19 +107,13 @@ export default function Layout({ children }) {
             <Menu className="w-5 h-5" />
           </button>
 
-          {/* Brand Wordmark */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-extrabold text-sm tracking-tight">
-              BK
-            </div>
-            <div className="leading-tight">
-              <span className="block font-extrabold text-sm sm:text-base tracking-tight text-slate-900">
-                BLACKMAN KIDS
-              </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-600">
-                Collection · Kampala
-              </span>
-            </div>
+          {/* Brand Logo */}
+          <Link to="/" className="flex items-center gap-2 shrink-0">
+            <img
+              src="/images/brand/logo.png"
+              alt="Blackman Kids Collection"
+              className="h-11 sm:h-12 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -171,6 +167,16 @@ export default function Layout({ children }) {
               <User className="w-5 h-5" />
             </Link>
 
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-2 text-xs font-bold text-white hover:bg-sky-700 transition-colors"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Admin</span>
+              </Link>
+            )}
+
             <button
               type="button"
               onClick={() => setCartOpen(true)}
@@ -216,22 +222,16 @@ export default function Layout({ children }) {
       <main className="flex-1">{children}</main>
 
       {/* Multi-Column Footer */}
-      <footer className="bg-slate-950 text-slate-300 mt-16 no-print">
+      <footer className="bg-slate-950 text-slate-300 mt-16 pb-16 lg:pb-0 no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand Info */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-sky-600 text-white flex items-center justify-center font-extrabold text-sm">
-                BK
-              </div>
-              <div>
-                <span className="block font-extrabold text-white text-sm tracking-tight">
-                  BLACKMAN KIDS
-                </span>
-                <span className="block text-[10px] uppercase tracking-[0.18em] text-sky-400">
-                  Collection · Kampala
-                </span>
-              </div>
+            <div className="inline-block bg-white rounded-xl p-2">
+              <img
+                src="/images/brand/logo.png"
+                alt="Blackman Kids Collection"
+                className="h-14 w-auto object-contain"
+              />
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
               Modern, quality clothing and footwear for boys, girls, and toddlers. Founded by{' '}
@@ -502,13 +502,79 @@ export default function Layout({ children }) {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 left-5 z-50 no-print">
+        <div className="fixed bottom-20 lg:bottom-5 left-5 z-50 no-print">
           <div className="rounded-lg bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-sky-400" />
             <span>{toast.message}</span>
           </div>
         </div>
       )}
+
+      {/* Sticky Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile Navigation"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-5 h-16 no-print"
+      >
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${
+              isActive ? 'text-sky-600' : 'text-slate-500'
+            }`
+          }
+        >
+          <Home className="w-5 h-5" />
+          <span>Home</span>
+        </NavLink>
+        <NavLink
+          to="/shop"
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${
+              isActive ? 'text-sky-600' : 'text-slate-500'
+            }`
+          }
+        >
+          <LayoutGrid className="w-5 h-5" />
+          <span>Categories</span>
+        </NavLink>
+        <button
+          type="button"
+          onClick={() => setCartOpen(true)}
+          className="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-600"
+        >
+          <div className="relative">
+            <ShoppingBag className="w-5 h-5" />
+            {itemCount > 0 && (
+              <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-orange-600 text-white text-[9px] font-bold flex items-center justify-center">
+                {itemCount}
+              </span>
+            )}
+          </div>
+          <span>Cart</span>
+        </button>
+        <Link
+          to="/account?tab=wishlist"
+          className="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500"
+        >
+          <div className="relative">
+            <Heart className="w-5 h-5" />
+            {wishlist.length > 0 && (
+              <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-sky-600 text-white text-[9px] font-bold flex items-center justify-center">
+                {wishlist.length}
+              </span>
+            )}
+          </div>
+          <span>Wishlist</span>
+        </Link>
+        <Link
+          to={user ? '/account' : '/auth'}
+          className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500"
+        >
+          <User className="w-5 h-5" />
+          <span>Account</span>
+        </Link>
+      </nav>
 
       {/* Blackman Assistant — AI RAG Shopping Support Widget */}
       <BlackmanAssistant />

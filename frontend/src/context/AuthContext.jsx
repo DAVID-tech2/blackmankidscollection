@@ -191,7 +191,10 @@ export function AuthProvider({ children }) {
     await updateDoc(doc(db, 'users', user.uid), safeUpdates);
   }
 
-  const isAdmin = profile?.role === 'admin';
+  const ADMIN_EMAILS = ['admin@blackmankidscollection.com', 'sheilah@blackmankidscollection.com'];
+  const isAdmin =
+    profile?.role === 'admin' ||
+    ADMIN_EMAILS.includes(String(user?.email || '').toLowerCase());
 
   return (
     <AuthContext.Provider

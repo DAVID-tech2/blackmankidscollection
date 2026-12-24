@@ -18,8 +18,8 @@ import { generateOrderNumber } from '../utils/format';
 const StoreContext = createContext(null);
 
 const KEYS = {
-  products: 'bkc_products_v1',
-  settings: 'bkc_settings_v1',
+  products: 'bkc_products_v2',
+  settings: 'bkc_settings_v2',
   orders: 'bkc_orders_v1',
   blog: 'bkc_blog_v1',
   messages: 'bkc_messages_v1',

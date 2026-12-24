@@ -258,13 +258,29 @@ export default function Admin() {
                   onChange={(e) => setEditingProduct({ ...editingProduct, stock: e.target.value })}
                   className="px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg"
                 />
-                <label className="flex items-center gap-2 text-sm font-medium px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer">
                   <input
                     type="checkbox"
                     checked={Boolean(editingProduct.featured)}
                     onChange={(e) => setEditingProduct({ ...editingProduct, featured: e.target.checked })}
                   />
-                  <span>Featured on Home</span>
+                  <span>Featured</span>
+                </label>
+                <label className="flex items-center gap-2 text-xs font-semibold px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(editingProduct.isNew)}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, isNew: e.target.checked })}
+                  />
+                  <span>New Arrival</span>
+                </label>
+                <label className="flex items-center gap-2 text-xs font-semibold px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(editingProduct.topSelling)}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, topSelling: e.target.checked })}
+                  />
+                  <span>Top Selling</span>
                 </label>
               </div>
               <div className="flex flex-wrap gap-3 items-center">
@@ -309,6 +325,7 @@ export default function Admin() {
                   <th className="px-4 py-3">Category</th>
                   <th className="px-4 py-3">Price</th>
                   <th className="px-4 py-3">Stock</th>
+                  <th className="px-4 py-3">Home Sections (1-Tap)</th>
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
@@ -321,12 +338,58 @@ export default function Admin() {
                         alt={p.name}
                         className="w-10 h-10 rounded object-cover border border-slate-200"
                       />
-                      <span className="font-semibold text-slate-900 max-w-xs truncate">{p.name}</span>
+                      <span className="font-semibold text-slate-900 max-w-[200px] truncate">{p.name}</span>
                     </td>
                     <td className="px-4 py-2.5 text-slate-600">{p.category}</td>
-                    <td className="px-4 py-2.5 font-semibold">{formatUGX(p.priceUgx)}</td>
+                    <td className="px-4 py-2.5 font-semibold whitespace-nowrap">{formatUGX(p.priceUgx)}</td>
                     <td className="px-4 py-2.5">{p.stock}</td>
-                    <td className="px-4 py-2.5 text-right space-x-2">
+                    <td className="px-4 py-2.5">
+                      <div className="flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await saveProduct({ ...p, isNew: !p.isNew });
+                            showToast(`${p.name}: ${!p.isNew ? 'Added to' : 'Removed from'} New Arrivals`);
+                          }}
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${
+                            p.isNew
+                              ? 'bg-sky-600 text-white border-sky-600'
+                              : 'bg-white text-slate-500 border-slate-300 hover:border-sky-400'
+                          }`}
+                        >
+                          New
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await saveProduct({ ...p, topSelling: !p.topSelling });
+                            showToast(`${p.name}: ${!p.topSelling ? 'Added to' : 'Removed from'} Top Selling`);
+                          }}
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${
+                            p.topSelling
+                              ? 'bg-orange-600 text-white border-orange-600'
+                              : 'bg-white text-slate-500 border-slate-300 hover:border-orange-400'
+                          }`}
+                        >
+                          Top Selling
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await saveProduct({ ...p, featured: !p.featured });
+                            showToast(`${p.name}: ${!p.featured ? 'Added to' : 'Removed from'} Featured`);
+                          }}
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${
+                            p.featured
+                              ? 'bg-slate-900 text-white border-slate-900'
+                              : 'bg-white text-slate-500 border-slate-300 hover:border-slate-600'
+                          }`}
+                        >
+                          Featured
+                        </button>
+                      </div>
+                    </td>
+                    <td className="px-4 py-2.5 text-right space-x-2 whitespace-nowrap">
                       <button
                         onClick={() => setEditingProduct(p)}
                         className="text-xs font-semibold text-sky-600 hover:underline"
@@ -509,6 +572,47 @@ export default function Admin() {
               }
               className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
             />
+          </div>
+
+          <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-4">
+            <h2 className="font-bold text-lg">Hero Carousel Slides ({(cmsDraft.heroSlides || []).length})</h2>
+            {(cmsDraft.heroSlides || []).map((slide, idx) => (
+              <div key={slide.id || idx} className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-sky-700 uppercase">Slide {idx + 1}</span>
+                </div>
+                <input
+                  value={slide.title || ''}
+                  onChange={(e) => {
+                    const next = [...cmsDraft.heroSlides];
+                    next[idx] = { ...slide, title: e.target.value };
+                    setCmsDraft({ ...cmsDraft, heroSlides: next });
+                  }}
+                  placeholder="Headline"
+                  className="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg"
+                />
+                <input
+                  value={slide.subtitle || ''}
+                  onChange={(e) => {
+                    const next = [...cmsDraft.heroSlides];
+                    next[idx] = { ...slide, subtitle: e.target.value };
+                    setCmsDraft({ ...cmsDraft, heroSlides: next });
+                  }}
+                  placeholder="Subtitle"
+                  className="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg"
+                />
+                <input
+                  value={slide.image || ''}
+                  onChange={(e) => {
+                    const next = [...cmsDraft.heroSlides];
+                    next[idx] = { ...slide, image: e.target.value };
+                    setCmsDraft({ ...cmsDraft, heroSlides: next });
+                  }}
+                  placeholder="Image URL or /images/brand/..."
+                  className="w-full px-3 py-1.5 text-xs font-mono bg-white border border-slate-300 rounded-lg"
+                />
+              </div>
+            ))}
           </div>
 
           <button type="submit" className="px-6 py-3 rounded-lg bg-sky-600 text-white text-sm font-bold hover:bg-sky-700">

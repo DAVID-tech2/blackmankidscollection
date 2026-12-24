@@ -249,26 +249,44 @@ export default function BlackmanAssistant() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 no-print">
-      {/* Floating Launcher Button */}
+    <div className="fixed bottom-20 right-4 lg:bottom-5 lg:right-5 z-50 no-print">
+      {/* Stacked Circular Floating Buttons: Official WhatsApp above Pulsing AI Assistant */}
       {!open && (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Open Blackman Assistant"
-          className="group flex items-center gap-2.5 rounded-full bg-slate-900 pl-3.5 pr-4 py-3 text-white shadow-2xl border border-slate-700 hover:bg-sky-600 hover:border-sky-500 transition-all"
-        >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-orange-600 font-extrabold text-sm">
-            B
-            <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 border-2 border-slate-900" />
-          </span>
-          <span className="text-left leading-tight hidden sm:block">
-            <span className="block text-xs font-bold">Blackman Assistant</span>
-            <span className="block text-[10px] text-slate-300 group-hover:text-sky-100">
-              Ask us anything
+        <div className="flex flex-col items-center gap-3">
+          {/* Official WhatsApp Icon Button */}
+          <a
+            href={buildWhatsAppLink(
+              settings.whatsapp,
+              'Hello Blackman Kids Collection, I need help with an order.'
+            )}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="WhatsApp Support"
+            className="w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center hover:scale-105 hover:bg-[#1ebe5d] transition-transform"
+          >
+            <svg viewBox="0 0 32 32" className="w-8 h-8 fill-current" aria-hidden="true">
+              <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.827-1.787a13.28 13.28 0 0 0 6.51 1.787h.005c7.36 0 13.324-5.973 13.324-13.333 0-3.56-1.387-6.907-3.907-9.427a13.235 13.235 0 0 0-9.422-3.906zm0 24.44h-.004a11.09 11.09 0 0 1-5.653-1.547l-.405-.24-4.053 1.06 1.08-3.947-.264-.42a11.084 11.084 0 0 1-1.7-5.999c0-6.12 4.98-11.1 11.104-11.1 2.967 0 5.753 1.153 7.847 3.253a11.033 11.033 0 0 1 3.25 7.85c0 6.12-4.98 11.09-11.202 11.09zm6.087-8.313c-.333-.167-1.973-.973-2.28-1.087-.307-.113-.53-.167-.753.167-.22.333-.86 1.087-1.053 1.307-.193.22-.387.247-.72.08-.333-.167-1.407-.52-2.68-1.653-.99-.883-1.66-1.973-1.853-2.307-.193-.333-.02-.513.147-.68.15-.147.333-.387.5-.58.167-.193.22-.333.333-.553.113-.22.053-.413-.027-.58-.08-.167-.753-1.813-1.033-2.48-.273-.653-.547-.567-.753-.573l-.64-.013c-.22 0-.58.08-.887.413-.307.333-1.167 1.14-1.167 2.78 0 1.64 1.193 3.227 1.36 3.447.167.22 2.347 3.587 5.687 5.027.793.34 1.413.547 1.893.7.793.253 1.52.22 2.093.133.64-.093 1.973-.807 2.253-1.587.28-.78.28-1.447.193-1.587-.08-.14-.307-.22-.64-.387z" />
+            </svg>
+          </a>
+
+          {/* Circular Pulsing / Beeping AI Assistant Button (exact same size w-14 h-14) */}
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open Blackman Assistant"
+            title="Blackman Assistant (AI)"
+            className="relative w-14 h-14 rounded-full bg-[#0F172A] text-white shadow-2xl border-2 border-orange-500 flex items-center justify-center hover:bg-sky-600 transition-colors"
+          >
+            {/* Spreading beep rings */}
+            <span className="absolute inset-0 rounded-full bg-sky-500/45 animate-ping pointer-events-none" />
+            <span className="absolute -inset-1 rounded-full border-2 border-orange-500/50 animate-pulse pointer-events-none" />
+            <span className="relative flex flex-col items-center justify-center leading-none">
+              <span className="text-lg font-extrabold tracking-tight">B</span>
+              <span className="text-[8px] font-bold uppercase tracking-wider text-orange-400">AI</span>
             </span>
-          </span>
-        </button>
+          </button>
+        </div>
       )}
 
       {/* Open Assistant Card (matches uploaded reference layout) */}

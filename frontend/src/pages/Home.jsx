@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -10,31 +10,75 @@ import {
   ChevronRight,
   CheckCircle2,
   MapPin,
+  Flame,
+  Phone,
+  Clock,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 import { resolveMediaUrl } from '../config/media';
-import { DRIVE_LOOKBOOK_IMAGES } from '../data/seedProducts';
 
+// Verified matching category photos from real catalog assets
 const CATEGORY_CARDS = [
-  { name: 'Boys', subtitle: 'Shirts, denim & shorts', image: '/images/drive/drive-15.png', link: '/shop?category=Boys' },
-  { name: 'Girls', subtitle: 'Dresses, tops & joggers', image: '/images/drive/drive-16.png', link: '/shop?category=Girls' },
-  { name: 'Baby & Toddler', subtitle: '0–36 months essentials', image: '/images/drive/drive-17.png', link: '/shop?category=Baby+%26+Toddler' },
-  { name: 'Sets & Outfits', subtitle: 'Coordinated 2–5 pc sets', image: '/images/drive/drive-18.png', link: '/shop?category=Sets+%26+Outfits' },
-  { name: 'Footwear', subtitle: 'Sneakers, clogs & flats', image: '/images/drive/drive-19.png', link: '/shop?category=Footwear' },
-  { name: 'Accessories', subtitle: 'Caps, bags & socks', image: '/images/drive/drive-20.png', link: '/shop?category=Accessories' },
+  {
+    name: 'Boys',
+    subtitle: 'Shirts, denim & shorts',
+    image: '/images/boys-clothes/bkc-bc-12-jean-boy-set.jpg',
+    link: '/shop?category=Boys',
+  },
+  {
+    name: 'Girls',
+    subtitle: 'Dresses, tops & joggers',
+    image: '/images/girls-clothes/bkc-gc-11-dotted-dress.jpg',
+    link: '/shop?category=Girls',
+  },
+  {
+    name: 'Baby & Toddler',
+    subtitle: '0–36 months essentials',
+    image: '/images/boys-clothes/bkc-bc-19-z-y-baby-3-piece-nautical-stripe-khaki-s.jpg',
+    link: '/shop?category=Baby+%26+Toddler',
+  },
+  {
+    name: 'Sets & Outfits',
+    subtitle: 'Coordinated 2–5 pc sets',
+    image: '/images/boys-clothes/bkc-bc-14-boys-4pc-set.jpg',
+    link: '/shop?category=Sets+%26+Outfits',
+  },
+  {
+    name: 'Footwear',
+    subtitle: 'Sneakers, clogs & flats',
+    image: '/images/boys-shoes/bkc-bs-04-toddler-mesh-sport-sneakers.jpg',
+    link: '/shop?category=Footwear',
+  },
+  {
+    name: 'Accessories',
+    subtitle: 'Caps, bags & socks',
+    image: '/images/drive/drive-35.png',
+    link: '/shop?category=Accessories',
+  },
 ];
 
 export default function Home() {
   const { products, settings, subscribeNewsletter } = useStore();
   const [slideIdx, setSlideIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
   const slides = settings.heroSlides || [];
   const activeSlide = slides[slideIdx % Math.max(slides.length, 1)] || slides[0];
 
+  // Auto-advance hero every 3 seconds
+  useEffect(() => {
+    if (slides.length <= 1 || paused) return;
+    const timer = setInterval(() => {
+      setSlideIdx((i) => (i + 1) % slides.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [slides.length, paused]);
+
   const featuredProducts = products.filter((p) => p.featured).slice(0, 8);
+  const topSellingProducts = products.filter((p) => p.topSelling).slice(0, 8);
   const newArrivals = products.filter((p) => p.isNew).slice(0, 8);
 
   async function handleSubscribe(e) {
@@ -47,64 +91,83 @@ export default function Home() {
 
   return (
     <div>
-      {/* Hero Banner */}
+      {/* Hero Banner Carousel (5 slides, auto-scrolls every 3s) */}
       {activeSlide && (
-        <section className="relative bg-slate-950 text-white overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center min-h-[500px] lg:min-h-[580px] py-12 lg:py-0">
-            <div className="lg:col-span-6 space-y-6 relative z-10">
+        <section
+          className="relative bg-slate-950 text-white overflow-hidden"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center min-h-[480px] lg:min-h-[580px] py-10 lg:py-0">
+            <div className="lg:col-span-6 space-y-5 relative z-10 order-2 lg:order-1">
               <span className="inline-block px-3 py-1 rounded-full bg-sky-600/20 border border-sky-400/40 text-sky-300 text-xs font-semibold uppercase tracking-widest">
                 {activeSlide.eyebrow}
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white">
                 {activeSlide.title}
               </h1>
-              <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-lg text-slate-300 max-w-xl leading-relaxed">
                 {activeSlide.subtitle}
               </p>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   to={activeSlide.ctaPrimaryLink || '/shop'}
-                  className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-orange-700 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-5 sm:px-6 py-3 sm:py-3.5 text-sm font-semibold text-white hover:bg-orange-700 transition-colors"
                 >
                   {activeSlide.ctaPrimary}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to={activeSlide.ctaSecondaryLink || '/contact'}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-600 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-600 bg-white/5 px-5 sm:px-6 py-3 sm:py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                 >
                   {activeSlide.ctaSecondary}
                 </Link>
               </div>
               {slides.length > 1 && (
-                <div className="flex items-center gap-3 pt-4">
+                <div className="flex items-center gap-3 pt-3">
                   <button
+                    type="button"
                     onClick={() => setSlideIdx((i) => (i - 1 + slides.length) % slides.length)}
                     className="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center hover:bg-slate-800"
                     aria-label="Previous slide"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
+                  <div className="flex items-center gap-1.5">
+                    {slides.map((s, idx) => (
+                      <button
+                        key={s.id || idx}
+                        type="button"
+                        onClick={() => setSlideIdx(idx)}
+                        aria-label={`Go to slide ${idx + 1}`}
+                        className={`h-2 rounded-full transition-all ${
+                          idx === slideIdx % slides.length
+                            ? 'w-7 bg-orange-500'
+                            : 'w-2 bg-slate-600 hover:bg-slate-400'
+                        }`}
+                      />
+                    ))}
+                  </div>
                   <button
+                    type="button"
                     onClick={() => setSlideIdx((i) => (i + 1) % slides.length)}
                     className="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center hover:bg-slate-800"
                     aria-label="Next slide"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
-                  <span className="text-xs text-slate-400">
-                    {slideIdx + 1} / {slides.length}
-                  </span>
                 </div>
               )}
             </div>
 
-            <div className="lg:col-span-6 relative">
+            <div className="lg:col-span-6 relative order-1 lg:order-2">
               <div className="aspect-[4/4] sm:aspect-[5/4] lg:aspect-[4/5] max-h-[520px] w-full rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
                 <img
+                  key={activeSlide.image}
                   src={resolveMediaUrl(activeSlide.image, { width: 1000 })}
                   alt={activeSlide.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top transition-opacity duration-500"
                 />
               </div>
             </div>
@@ -114,7 +177,7 @@ export default function Home() {
 
       {/* Trust Strip */}
       <section className="border-b border-slate-200 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             { icon: Truck, title: 'Same-Day Kampala Delivery', sub: 'Free over UGX 150,000' },
             { icon: CreditCard, title: 'MTN MoMo & Airtel Money', sub: 'Direct merchant verification' },
@@ -126,16 +189,16 @@ export default function Home() {
                 <item.icon className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
-                <p className="text-xs text-slate-500 mt-0.5">{item.sub}</p>
+                <h3 className="text-xs sm:text-sm font-semibold text-slate-900">{item.title}</h3>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">{item.sub}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Shop by Category */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Shop by Category (Matching Real Photos) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="flex items-end justify-between mb-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">
@@ -159,7 +222,7 @@ export default function Home() {
             >
               <div className="aspect-[4/5] bg-slate-100 overflow-hidden">
                 <img
-                  src={resolveMediaUrl(cat.image, { width: 400 })}
+                  src={resolveMediaUrl(cat.image, { width: 450 })}
                   alt={cat.name}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -175,7 +238,7 @@ export default function Home() {
       </section>
 
       {/* Featured Grid */}
-      <section className="bg-slate-50 border-y border-slate-200 py-16">
+      <section className="bg-slate-50 border-y border-slate-200 py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-8">
             <div>
@@ -198,8 +261,32 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Top Selling Section */}
+      {topSellingProducts.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-600 inline-flex items-center gap-1">
+                <Flame className="w-3.5 h-3.5" /> Customer Favorites
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                Top Selling
+              </h2>
+            </div>
+            <Link to="/shop" className="text-sm font-semibold text-sky-600 hover:text-sky-700 inline-flex items-center gap-1">
+              View All <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {topSellingProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 3-Card Promo Strip */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-16">
         <div className="grid md:grid-cols-3 gap-6">
           {(settings.promoBanners || []).map((promo) => (
             <Link
@@ -229,7 +316,7 @@ export default function Home() {
       </section>
 
       {/* New Arrivals */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-16">
         <div className="flex items-end justify-between mb-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">
@@ -250,20 +337,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Brand Story Highlight */}
+      {/* Brand Story Highlight (Featuring Blackman & CEO Sheilah Price) */}
       <section className="bg-slate-900 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 grid grid-cols-2 gap-3">
-            {DRIVE_LOOKBOOK_IMAGES.slice(20, 24).map((img, i) => (
-              <div key={img} className={`rounded-xl overflow-hidden bg-slate-800 ${i % 2 === 1 ? 'mt-6' : ''}`}>
-                <img
-                  src={resolveMediaUrl(img, { width: 500 })}
-                  alt={`Blackman Kids Lookbook ${i + 1}`}
-                  loading="lazy"
-                  className="w-full aspect-[4/5] object-cover"
-                />
-              </div>
-            ))}
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div className="rounded-2xl overflow-hidden bg-slate-800 border border-slate-700">
+              <img
+                src="/images/brand/blackman-tux.jpg"
+                alt="Blackman — Inspiration behind Blackman Kids Collection"
+                loading="lazy"
+                className="w-full aspect-[3/4] object-cover object-top"
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden bg-slate-800 border border-slate-700 mt-8">
+              <img
+                src="/images/brand/sheilah-and-blackman.jpg"
+                alt="Founder Sheilah Price with her son Blackman"
+                loading="lazy"
+                className="w-full aspect-[3/4] object-cover object-top"
+              />
+            </div>
           </div>
           <div className="lg:col-span-6 space-y-5">
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-sky-400">
@@ -298,7 +391,7 @@ export default function Home() {
       </section>
 
       {/* Why Parents Love Us */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">
             The Blackman Kids Standard
@@ -319,8 +412,8 @@ export default function Home() {
       </section>
 
       {/* Newsletter Signup */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-sky-600 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14 sm:mb-16">
+        <div className="rounded-2xl bg-sky-600 text-white p-7 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold">
               New Drops &amp; Restock Alerts
@@ -351,6 +444,52 @@ export default function Home() {
               </button>
             </form>
           )}
+        </div>
+      </section>
+
+      {/* Showroom Map Section (Just Before Footer) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 grid lg:grid-cols-12">
+          <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-600">
+              Find Us In Kampala
+            </p>
+            <h2 className="text-2xl font-extrabold text-slate-900 leading-tight">
+              Visit Our KingsGate Mall Showroom
+            </h2>
+            <div className="space-y-2.5 text-sm text-slate-600">
+              <p className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+                <span>{settings.address}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-sky-600 shrink-0" />
+                <a href={`tel:${settings.phone}`} className="hover:text-sky-600">{settings.phone}</a>
+              </p>
+              <p className="flex items-start gap-2">
+                <Clock className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+                <span>{settings.hours}</span>
+              </p>
+            </div>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-600 w-fit"
+            >
+              Get Directions <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="lg:col-span-8 h-72 sm:h-80 lg:h-auto min-h-[280px] bg-slate-200">
+            <iframe
+              title="Blackman Kids Collection — KingsGate Mall, Kabalagala, Kampala"
+              src="https://maps.google.com/maps?q=KingsGate%20Mall%20Kabalagala%20Kampala%20Uganda&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
       </section>
     </div>

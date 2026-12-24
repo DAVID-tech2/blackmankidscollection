@@ -58,9 +58,11 @@ export default function Auth() {
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="rounded-2xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm space-y-6">
         <div className="text-center">
-          <div className="w-11 h-11 rounded-xl bg-slate-900 text-white font-extrabold flex items-center justify-center mx-auto mb-3">
-            BK
-          </div>
+          <img
+            src="/images/brand/logo.png"
+            alt="Blackman Kids Collection"
+            className="w-20 h-20 object-contain mx-auto mb-3 rounded-xl"
+          />
           <h1 className="text-2xl font-extrabold text-slate-900">
             {mode === 'login' ? 'Sign In' : mode === 'register' ? 'Create Account' : 'Reset Password'}
           </h1>

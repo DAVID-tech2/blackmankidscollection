@@ -9,13 +9,13 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/images/drive/drive-01.png",
+      "src": "/images/brand/logo.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/drive/drive-01.png",
+      "src": "/images/brand/logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

@@ -118,6 +118,7 @@ const enrichedBaseProducts = rawProducts.map((raw, idx) => {
     stock: stockCount,
     featured: idx < 8 || (idx >= 20 && idx < 24) || (idx >= 40 && idx < 44),
     isNew: idx % 3 === 0,
+    topSelling: idx % 4 === 1 || idx === 0 || idx === 20 || idx === 40,
     ageGroups: inferAgeGroups(raw),
     sizes: inferSizes(raw, isShoe),
     colors,
