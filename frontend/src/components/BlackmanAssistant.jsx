@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X, ArrowUp, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { X, ArrowUp, MessageCircle, CheckCircle2, Bot } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useCart } from '../context/CartContext';
 import { formatUGX, buildWhatsAppLink } from '../utils/format';
@@ -281,10 +281,7 @@ export default function BlackmanAssistant() {
             {/* Spreading beep rings */}
             <span className="absolute inset-0 rounded-full bg-sky-500/45 animate-ping pointer-events-none" />
             <span className="absolute -inset-1 rounded-full border-2 border-orange-500/50 animate-pulse pointer-events-none" />
-            <span className="relative flex flex-col items-center justify-center leading-none">
-              <span className="text-lg font-extrabold tracking-tight">B</span>
-              <span className="text-[8px] font-bold uppercase tracking-wider text-orange-400">AI</span>
-            </span>
+            <Bot className="relative w-7 h-7 text-white" strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
       )}
