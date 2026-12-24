@@ -8,7 +8,7 @@ import {
   signOut,
   updateProfile,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db, googleProvider, isFirebaseConfigured } from '../config/firebase';
 
 const AuthContext = createContext(null);
@@ -53,11 +53,15 @@ export function AuthProvider({ children }) {
               role: 'customer',
               addresses: [],
               wishlist: [],
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
             };
             await setDoc(ref, newProfile);
-            setProfile(newProfile);
+            setProfile({
+              ...newProfile,
+              createdAt: new Date().toISOString(),
+              updatedAt: new Date().toISOString(),
+            });
           }
         } catch (err) {
           console.error('Error loading user profile:', err);
@@ -124,20 +128,24 @@ export function AuthProvider({ children }) {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(cred.user, { displayName: name });
     if (db) {
-      const newProfile = {
+      const firestoreProfile = {
         uid: cred.user.uid,
         email,
-        displayName: name,
+        displayName: name || 'Customer',
         photoURL: '',
         phone: phone || '',
         role: 'customer',
         addresses: [],
         wishlist: [],
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+      await setDoc(doc(db, 'users', cred.user.uid), firestoreProfile);
+      setProfile({
+        ...firestoreProfile,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
-      };
-      await setDoc(doc(db, 'users', cred.user.uid), newProfile);
-      setProfile(newProfile);
+      });
     }
     return cred.user;
   }
@@ -186,7 +194,7 @@ export function AuthProvider({ children }) {
       localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(next));
       return;
     }
-    const safeUpdates = { ...updates, updatedAt: new Date().toISOString() };
+    const safeUpdates = { ...updates, updatedAt: serverTimestamp() };
     delete safeUpdates.role; // Never allow client self-promotion
     await updateDoc(doc(db, 'users', user.uid), safeUpdates);
   }

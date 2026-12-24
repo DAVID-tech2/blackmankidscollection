@@ -8,6 +8,7 @@ import {
   updateDoc,
   deleteDoc,
   addDoc,
+  serverTimestamp,
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../config/firebase';
 import { SEED_PRODUCTS } from '../data/seedProducts';
@@ -146,7 +147,12 @@ export function StoreProvider({ children }) {
 
     let savedId = orderNumber;
     if (isFirebaseConfigured && db) {
-      const ref = await addDoc(collection(db, 'orders'), record);
+      const firestoreOrder = {
+        ...record,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+      const ref = await addDoc(collection(db, 'orders'), firestoreOrder);
       savedId = ref.id;
     }
 
@@ -220,7 +226,15 @@ export function StoreProvider({ children }) {
     };
     setMessages((prev) => [record, ...prev]);
     if (isFirebaseConfigured && db) {
-      await addDoc(collection(db, 'messages'), record);
+      await addDoc(collection(db, 'messages'), {
+        name: record.name,
+        email: record.email,
+        phone: record.phone || '',
+        subject: record.subject || 'Inquiry',
+        message: record.message,
+        status: 'Unread',
+        createdAt: serverTimestamp(),
+      });
     }
     return record;
   }
@@ -248,7 +262,10 @@ export function StoreProvider({ children }) {
       const record = { email: clean, createdAt: new Date().toISOString() };
       setSubscribers((prev) => [record, ...prev]);
       if (isFirebaseConfigured && db) {
-        await addDoc(collection(db, 'newsletter'), record);
+        await addDoc(collection(db, 'newsletter'), {
+          email: clean,
+          createdAt: serverTimestamp(),
+        });
       }
     }
   }

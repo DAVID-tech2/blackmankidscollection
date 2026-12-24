@@ -12,7 +12,8 @@ export function buildWhatsAppLink(phoneDigits = '256789111565', message = '') {
 export function formatDate(iso) {
   if (!iso) return '';
   try {
-    return new Date(iso).toLocaleDateString('en-UG', {
+    const d = typeof iso?.toDate === 'function' ? iso.toDate() : new Date(iso);
+    return d.toLocaleDateString('en-UG', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
