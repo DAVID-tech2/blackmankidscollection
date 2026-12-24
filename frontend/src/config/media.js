@@ -19,7 +19,9 @@ export function resolveMediaUrl(src, { width = 800, quality = 82 } = {}) {
 
   const normalized = src.startsWith('/') ? src : `/${src}`;
 
-  if (PROVIDER === 'imagekit' && IMAGEKIT_ENDPOINT) {
+  // Only route bundled local /images/ paths through ImageKit when explicitly enabled
+  const useImageKitForLocal = import.meta.env.VITE_USE_IMAGEKIT_FOR_LOCAL === 'true';
+  if (PROVIDER === 'imagekit' && IMAGEKIT_ENDPOINT && useImageKitForLocal) {
     return `${IMAGEKIT_ENDPOINT.replace(/\/$/, '')}/tr:w-${width},q-${quality},f-auto${normalized}`;
   }
 
