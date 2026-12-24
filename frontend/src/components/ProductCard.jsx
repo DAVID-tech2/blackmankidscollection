@@ -20,6 +20,10 @@ export default function ProductCard({ product }) {
             src={resolveMediaUrl(product.image, { width: 600 })}
             alt={product.name}
             loading="lazy"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = '/images/brand/logo.png';
+            }}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         </Link>
